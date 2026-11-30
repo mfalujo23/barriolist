@@ -1,5 +1,5 @@
 {
-  "purpose": "LOCAL REVIEW CANDIDATE ONLY. No remote repository was created or changed.",
+  "purpose": "Independent clean-history midterm examination submission, published at the user's request.",
   "independentHistory": true,
   "originalRepository": "https://github.com/mfalujo23/neighborhood-listing-platform",
   "originalPullRequest": "https://github.com/mfalujo23/neighborhood-listing-platform/pull/11",
@@ -11,6 +11,13 @@
   ],
   "attribution": "Michael Falujo (mfalujo23) directed the Codex-assisted exam implementation, repairs and evidence. The imported project also includes inherited team work; this candidate does not attribute that earlier work to Michael.",
   "historyBoundary": "Original IDs are plain-text provenance, not Git ancestors. Original repository branches and PR 11 remain untouched. This candidate cannot certify the original history as clean.",
-  "publicationBoundary": "Publishing this independent repository requires a selected acceptable destination. No claim is made that an independent destination satisfies the existing instructor repository requirement.",
-  "sourceBoundary": "Exact reviewed source HEAD plus coordinator-frozen local changes. Imported bytes are enumerated by SHA-256 in the accompanying source manifest."
+  "publicationBoundary": "Published independently after user approval. The original repository remains intact; original IDs are plain-text provenance, not ancestors. Instructor acceptance of a different submission destination is not asserted.",
+  "sourceBoundary": "Exact reviewed source HEAD plus coordinator-frozen local changes. Imported bytes are enumerated by SHA-256 in the accompanying source manifest.",
+  "submissionRepository": "https://github.com/mfalujo23/neighborhood-listing-platform-midterm",
+  "instructorInvitation": {
+    "username": "pdt605",
+    "status": "pending acceptance",
+    "observedDate": "2026-11-30",
+    "invitationId": 347502939
+  }
 }

@@ -1,14 +1,17 @@
-# Services and Bookings: Independent Submission Candidate
+# Local Services and Bookings - Midterm Examination
 
-This local repository is a reviewable clean-history alternative. Its `main`
-branch contains this introduction and explicit provenance. The
-`exam/services-booking-eval` branch contains the reviewed application snapshot.
+This independent submission repository preserves the reviewed application on
+`exam/services-booking-eval`. Keep its examination pull request open for grading.
 
-The original repository and open exam PR remain unchanged. Original commit
-identifiers in CLEAN_HISTORY_PROVENANCE.json document the team's history;
+The original team repository and its PRs remain preserved. Original commit
+identifiers in `CLEAN_HISTORY_PROVENANCE.json` document contributor provenance;
 they are not ancestors of this independent repository. Michael Falujo's
-Codex-assisted exam contributions are identified separately from inherited work.
+Codex-assisted examination work is distinct from inherited team work.
 
-No remote destination or pull request has been created for this candidate.
-The instructor must be able to accept the chosen destination before it can
-replace an existing submission. Consult the packaged review summary and scan.
+Instructor `pdt605` was invited on November 30, 2026. GitHub displayed
+Pending Invite, awaiting the instructor's response.
+
+Application setup, requirements, SQL/RLS evidence and verification are on the
+examination branch. Hosted Supabase/Auth verification and the public examination
+deployment still require the authorized project connections. No completion of
+those external checks is inferred from local fixtures or CI.
