@@ -192,3 +192,18 @@ review and student defense remain separate evidence.
 | Tool | Prompt | Output used | Output rejected or qualified | Verification | Commit |
 | --- | --- | --- | --- | --- | --- |
 | Codex, user-directed | Complete the approved hosted services/booking verification using disposable fixtures and publish sanitized proof. | Actual hosted results, distinct audit/replacement deployment identities, cleanup, and an exam-focused README. | Metadata and local fixtures were not treated as real Auth evidence; credential values/private records were excluded. Provider DELETE remains explicitly NOT_RUN. | 28 PASS, 0 FAIL, 1 NOT_RUN; all created fixtures removed and absence-checked. [Evidence](mfalujo23/hosted-verification.md) | Runtime [d1c4ee0](https://github.com/mfalujo23/neighborhood-listing-platform-midterm/commit/d1c4ee08815ce088b52468ef3f9f078537861bef); this atomic documentation update is identified in the file history. |
+
+
+---
+
+## Project wording and submission cleanup - November 30, 2026
+
+| Tool | Prompt | Output used | Output rejected or qualified | Verification | Commit |
+| --- | --- | --- | --- | --- | --- |
+| Codex | Exact user request below: simplify the project and submission wording. | Shorter UI text and a concise five-section submission. | Repeated assignment/tool narration in visible copy; required AI provenance and existing contributor credit were retained. | Reviewed the 10 UI/text changes and parse/static checks. [CI passed](https://github.com/mfalujo23/barriolist/actions/runs/46547889162/job/142303343702): locked install, lint, TypeScript, tests, and production build. The updated home, listings, voice demo, and booking form were checked in the browser with no captured console errors. No new hosted audit is claimed by this entry. | [5631e2d](https://github.com/mfalujo23/barriolist/commit/5631e2d4215024f2f11327a0d954fa9f2999ea55) |
+
+Exact user request:
+
+```text
+i want to go back from all thos work and make it simple human like and remove wierd stuff like midterm assiment and extra wors like codex this or that unless it ask fr it but im pretty sure it desnt make human like not ai like and resend and mke fixes in github and vervel supabase
+```
