@@ -2,85 +2,105 @@
 
 ## 1. Service provider or merchant
 
-As an authenticated provider or merchant, I want to submit service drafts with
-hourly rates so residents can request appointments after administrator approval.
+As a provider or merchant, I want to submit service drafts with hourly rates so
+residents can request appointments after administrator approval.
 
-Scope: Medium.
+Scope: Medium. Backend identity: an authenticated session with profile role
+`provider` or `merchant`.
 
-- Given a verified provider or merchant session, when a valid strict service
-  payload is submitted, then the server binds provider_id to that session and
-  saves status=draft.
-- Given missing authentication, when a draft is submitted, then the API returns
-  401. A verified client profile receives 403.
+- Given a verified provider or merchant session, when a valid service payload is
+  submitted, then the server binds `provider_id` to that identity and saves a
+  `draft`.
+- Given no valid session, when a service draft is submitted, then the API returns
+  401 without inserting a service.
+- Given a verified client session, when a service draft is submitted, then the
+  API returns 403 without inserting a service.
 - Given an unknown key, short title, negative rate, duration below 15, or invalid
-  radius, when submitted, then structured 400 errors are returned before insert.
-- Given the provider's own draft or suspended service, when editing or deleting,
-  then RLS permits the operation. Another provider's or a live approved service
-  cannot be modified, and providers cannot self-publish.
+  radius, when a service payload is submitted, then structured 400 errors are
+  returned before insertion.
+- Given the provider's own draft or suspended service, when it is edited or
+  deleted, then RLS permits the operation.
+- Given another provider's service or an approved live service, when a provider
+  attempts to edit or delete it, then access is denied.
+- Given a provider's draft, when that provider tries to approve it, then the
+  operation is denied and the provider cannot self-publish.
 
-Trace: [required exam migration](../supabase/migrations/20261029140000_exam_services_persistence.sql),
+Trace: [database migration](../supabase/migrations/20261029140000_exam_services_persistence.sql),
 [forward repair](../supabase/migrations/20261118000400_restore_backend_contracts_rls.sql),
-[exact-role forward constraint](../supabase/migrations/20261118000700_midterm_profile_roles.sql),
+[profile role constraint](../supabase/migrations/20261118000700_midterm_profile_roles.sql),
 [service schema](../src/schemas/service.ts), [service API](../src/app/api/services/route.ts).
 
 ## 2. Neighborhood resident
 
 As a resident, I want to browse approved local services and request an appointment
-without seeing bookings or contact information submitted by other clients.
+without seeing other clients' bookings or contact information.
 
-Scope: Medium.
+Scope: Medium. Backend identity: `anon` for public requests, or an authenticated
+session with profile role `client`.
 
-- Given an anonymous visitor, when requesting services, then only approved
-  services with active coverage are returned, with exactly the five public
-  fields required by the examination.
-- Given valid public records, when visiting /services, then semantic service
-  cards show rate, duration and radius in a Tailwind 1/2/3-column layout.
-- Given malformed runtime service data, when loading the catalog, then a
+- Given a public visitor, when services are requested, then only approved
+  services with active coverage are returned, using exactly `id`, `title`,
+  `hourly_rate`, `duration_minutes`, and `coverage_radius_miles`.
+- Given valid public services, when `/services` is opened, then semantic cards
+  show rate, duration, and radius in the Tailwind one/two/three-column layout.
+- Given malformed runtime service data, when the catalog loads, then a
   recoverable error is shown instead of rendering unsafe data.
-- Given valid email, calendar date and notes, when submitting a booking, then
-  only that booking payload is inserted and a receipt is returned without
+- Given a valid email, calendar date, and notes, when a booking is submitted,
+  then only the booking payload is inserted and a receipt is returned without
   selecting or echoing contact records.
-- Given invalid fields, when submitting, then errors are associated with their
-  controls and focus moves to the first invalid field. Cancel returns focus to
-  the opening button; successful submission focuses the receipt.
-- Given an anonymous booking SELECT, then SQL denies table access with 42501.
-  Given an authenticated client SELECT, then RLS returns no booking rows.
+- Given invalid booking fields, when the form is submitted, then errors are
+  associated with their controls and focus moves to the first invalid field.
+- Given an open booking form, when Cancel is activated, then focus returns to
+  the button that opened it.
+- Given a successful booking response, when the receipt appears, then it receives
+  focus and the form is removed.
+- Given an anonymous visitor, when booking rows are selected, then SQL denies
+  access with 42501.
+- Given an authenticated client, when booking rows are selected, then RLS
+  returns no booking rows.
 
 Trace: [booking schema](../src/schemas/booking.ts),
 [booking API](../src/app/api/bookings/route.ts),
-[mounted page](../src/app/services/page.tsx),
+[services page](../src/app/services/page.tsx),
 [ServiceCatalog](../src/components/ServiceCatalog.tsx),
 [ServiceCard](../src/components/ServiceCard.tsx),
 [security matrix](security-audit.md).
 
-The specified DDL supplies radius and active categories but no district/zone
-entity or coordinates. This implementation uses coverage_active as an explicit
-availability flag. District grouping and geographic distance matching are not
-implemented or inferred from that flag.
+The supplied schema has radius and active categories but no district entity or
+coordinates. `coverage_active` is an availability flag; district grouping and
+geographic distance matching are not implemented.
 
 ## 3. Platform administrator
 
 As an administrator, I want to approve or suspend service offerings and audit
 bookings so unsafe offerings can be removed from public discovery and booking.
 
-Scope: Medium.
+Scope: Medium. Backend identity: an authenticated session with protected profile
+role `admin`. The elevated `service_role` client stays inside authorized server
+routes; it is not a browser user role.
 
-- Given a verified session whose protected profile role is admin, when PATCH
-  /api/admin/services receives an approved or suspended update, then the
-  server-only elevated client applies it. Providers and clients receive 403.
-- Given suspension, when anonymous visitors query or book the offering, then
-  approved-only RLS removes it from public results and rejects booking inserts.
-- Given a verified administrator, when requesting /api/admin/bookings, then
-  the protected server route may audit bookings.
-- Given a browser identity, when trying to assign its own admin role, then RLS
-  rejects the insert. New profile writes accept only admin, merchant, provider,
-  or client; existing legacy rows are retained without granting new legacy roles.
+- Given a verified administrator, when `/api/admin/services` receives a valid
+  approved or suspended update, then the protected server route applies it.
+- Given a provider or client session, when an administrator route is requested,
+  then it returns 403 without privileged execution.
+- Given a suspended service, when a public visitor requests services, then RLS
+  excludes it from the results.
+- Given a suspended service, when a visitor submits a booking for it, then RLS
+  rejects the insert.
+- Given a verified administrator, when `/api/admin/bookings` is requested, then
+  the protected server route may return bookings for audit.
+- Given a browser identity, when it tries to insert its own administrator
+  profile, then RLS rejects the insert.
+- Given a new or updated profile, when its role is validated, then only `admin`,
+  `merchant`, `provider`, or `client` is accepted; unchanged legacy rows remain
+  preserved.
 
-Trace: [server-only compatibility module](../src/lib/supabaseServer.ts),
+Trace: [server-only helper](../src/lib/supabaseServer.ts),
 [admin service API](../src/app/api/admin/services/route.ts),
 [admin booking API](../src/app/api/admin/bookings/route.ts),
-[exact-role forward constraint](../supabase/migrations/20261118000700_midterm_profile_roles.sql).
+[profile role constraint](../supabase/migrations/20261118000700_midterm_profile_roles.sql).
 
-Suspending offerings is implemented. Disabling an actual Supabase Auth account,
-cloud deployment, hosted authentication and hosted database migration require
-separate provider-side execution and evidence.
+Service suspension is implemented; Supabase Auth account deactivation is not.
+[Hosted verification](mfalujo23/hosted-verification.md) records the completed
+cloud checks and their limits. Provider DELETE over PostgREST was not run on the
+hosted database; owner cleanup does not verify that provider permission.

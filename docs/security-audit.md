@@ -1,104 +1,91 @@
-# Services and Bookings Authorization Audit
+# Services and bookings authorization audit
 
-> Independent-submission scope: inherited history findings below describe the original team repository. Original commit IDs are provenance references, not ancestors of this new repository. See the root CLEAN_HISTORY_PROVENANCE.json and independent submission status for the published-history scan and current access/hosting evidence.
+The November 30 hosted audit recorded **28 PASS, 0 FAIL, 1 NOT_RUN** using
+temporary fictional accounts and records. It tested application source
+[`d1c4ee0`](https://github.com/mfalujo23/barriolist/commit/d1c4ee08815ce088b52468ef3f9f078537861bef).
+Migrations, contracts and server handlers are unchanged from that tested
+source. Later presentation changes do not represent a new
+hosted write audit.
 
-## Anonymous, provider, client and administrator matrix
+See the [hosted report](mfalujo23/hosted-verification.md) and its
+[individual case record](mfalujo23/hosted-verification.json). Hosted IDs below
+refer to that record. A denied operation is a successful negative test, not an
+audit failure.
 
-| Context | SQL operation | Verified outcome |
-| --- | --- | --- |
-| Anonymous | SELECT approved active services | Two fictional public services returned. |
-| Anonymous | SELECT drafts | Empty array. |
-| Provider A | UPDATE own draft | One affected row. |
-| Provider A | UPDATE Provider B draft | Zero affected rows. |
-| Provider A | UPDATE or DELETE own suspended service | One affected row in each rolled-back test. |
-| Provider A | Change draft status to approved | 42501 RLS denial. |
-| Anonymous client | INSERT valid booking | One affected row; no RETURNING contact data. |
-| Anonymous client | SELECT bookings | 42501 table-permission denial. |
-| Authenticated client | SELECT bookings | Empty array. |
-| Server administrator | SELECT all bookings | Two fictional booking IDs returned. |
-| Server administrator | Suspend approved service | One affected row. |
-| Browser newcomer | INSERT own admin profile | 42501 RLS denial. |
-| Server administrator | INSERT each required profile role | admin, merchant, provider and client accepted. |
-| Server administrator | INSERT any legacy role | owner, public, user, property_professional and local_sponsor rejected with 23514. |
+## Access matrix
 
-The test runner executes actual PostgreSQL role switches and queries in disposable
-PGlite databases. Each write case rolls back. It is not a Supabase JWT,
-PostgREST, or hosted-database test. Exact SQL, parameters, raw rows, affected-row
-counts and SQLSTATE messages are retained in
-[database-results.json](mfalujo23/midterm-evidence/database-results.json).
+| Identity and operation | Expected access | Hosted evidence | Local PostgreSQL evidence |
+| --- | --- | --- | --- |
+| Anonymous: read services, categories and mappings | Approved services with active coverage, active categories and visible mappings only | PASS, hosted-01–03; draft and inactive fixtures excluded | PASS |
+| Provider A: read own draft versus Provider B's draft | Own draft visible; other provider's draft hidden | PASS, hosted-04 | PASS |
+| Provider A: insert draft and forge another owner | Own draft allowed; forged ownership denied | PASS, hosted-05–06 | PASS; merchant draft insertion also passes locally |
+| Provider A: update own versus another provider's draft | Own update allowed; other update affects zero rows | PASS, hosted-07–08 | PASS |
+| Provider A: edit an approved service or self-publish a draft | Denied | PASS, hosted-09–10 | PASS; self-publication returns SQLSTATE 42501 |
+| Provider A: update own suspended service | Allowed | PASS, hosted-11 | PASS |
+| Provider A: delete own draft or suspended service | Policy permits only owned draft/suspended rows | **NOT_RUN**, hosted-12 | Own suspended deletion passed in rolled-back fresh and legacy tests; draft status is included in the inspected policy |
+| Client: promote own profile to administrator | Denied | PASS, hosted-13 | PASS; administrator profile creation also denied |
+| Anonymous visitor and authenticated client: insert valid booking | Allowed for an approved service with active coverage | PASS, hosted-14–15 | PASS |
+| Anonymous visitor: book a draft or inactive service | Denied | PASS, hosted-16–17 | PASS, SQLSTATE 42501 |
+| Anonymous visitor and client: read booking contact rows | No access | PASS, hosted-18–19 | Anonymous SELECT denied with 42501; client SELECT returns no rows |
+| Provider: read bookings | Only bookings for the provider's own services | PASS, hosted-20–21 | PASS, including other-provider denial |
+| Server administrator: read scoped audit bookings and approve/suspend services | Allowed through elevated server execution | PASS, hosted-22–24 and hosted-29 | PASS; SQL constraints still apply |
+| Application API: unknown service fields, client role and provider draft | Structured 400, role denial 403, valid draft 201 | PASS, hosted-25–27 | Mocked route tests also cover these cases |
+| Application booking API: valid request | Private 201 receipt without contact data | PASS, hosted-28 | PASS |
 
-## Migration and role compatibility
+Hosted provider DELETE was deliberately withheld because parent deletion can
+cascade. Successful **owner** cleanup is not a provider DELETE test. No separate
+hosted merchant account was used; merchant behavior has local SQL and mocked
+route coverage. Administrator grants cover the five application tables, but the
+audit does not claim every CRUD verb on every table was exercised live.
 
-The required exam migration now bootstraps a fresh profiles table using exactly
-the four required roles. The subsequent forward repairs close inherited
-permissive policies and restore missing application tables. Migration 007 adds
-an exact four-role NOT VALID CHECK and narrows browser profile creation to
-client/provider/merchant.
+## Database and server boundaries
 
-Existing fictional legacy profiles are retained byte-for-byte through the
-forward repair and reapplication. New legacy-role writes fail. Updating a legacy
-profile also requires converting its role to an allowed value; no silent role
-mapping is performed. Legacy constraint validation and actual hosted rollout
-remain separate operations.
+The [required migration](../supabase/migrations/20261029140000_exam_services_persistence.sql)
+defines the five examination tables, primary and foreign keys, checks,
+timestamps, table grants and RLS. Existing deployments use reviewed forward
+repairs rather than replaying historical schema exports. The hosted catalog
+review found the five tables, enabled RLS, validated constraints and expected
+policies/grants. **This proves the observed schema, not execution of the
+versioned migration on that hosted project.** Its migration history was absent;
+hosted execution of the required file is not claimed.
 
-All five exam tables have RLS enabled. Service-role CRUD remains subject to SQL
-CHECK constraints. Elevated credentials are read lazily inside server-only code.
-The required [supabaseServer.ts](../src/lib/supabaseServer.ts) is used by the
-service and booking APIs and re-exports the guarded administrator getter.
+[Service validation](../src/schemas/service.ts) rejects unknown fields and
+invalid title, rate, duration and radius values. The
+[service route](../src/app/api/services/route.ts) returns structured HTTP 400
+details before insertion, verifies the bearer session and provider/merchant
+profile, binds ownership and forces draft status. GET selects exactly the five
+public fields and filters approved, active coverage.
 
-## HTTP guards and privacy
+[supabaseServer.ts](../src/lib/supabaseServer.ts) is server-only. Ordinary writes
+use the public key and verified session. The lazy
+[administrator getter](../src/lib/supabase-server.ts) reads
+`SUPABASE_SERVICE_ROLE_KEY` only on the server. Administrator routes verify the
+session and role before constructing that elevated client; no publicly prefixed
+service key is used. Structured Supabase `.insert`, `.update`
+and `.eq` parameters are used instead of interpolating input into SQL text.
+Booking responses and error logs do not expose contact payloads.
 
-- Service POST uses a verified provider/merchant identity, binds provider_id,
-  forces draft, and rejects unknown fields.
-- Service GET validates its public response. Malformed database output returns
-  502 and is not rendered.
-- Booking POST uses the shared strict contract and returns a receipt without
-  selecting or echoing client contact data.
-- Booking failures map SQL 42501 to 403, integrity failures to 400, and connection
-  failures to 503; logs retain an error code rather than contact data.
-- Administrator approval/suspension checks the session and protected role before
-  constructing the elevated client. Invalid administrator bodies return 400.
+## Verification scope and cleanup
 
-[API tests](../src/test/serviceApi.test.ts) and
-[admin tests](../src/test/adminService.test.ts) use explicit synthetic transports.
-They verify route behavior without claiming a real provider request. The
-separate PostgreSQL runner verifies database enforcement.
+The separate local suite passed **117 unit tests, 19 webhook tests and 95
+PostgreSQL checks**: [45 backend cases](mfalujo23/exam-followup-evidence/backend-postgres-results.json)
+and [50 fresh/legacy cases](mfalujo23/exam-followup-evidence/midterm-postgres-results.json).
+Local PostgreSQL uses PGlite, local Auth stubs and role switching; it is not
+additional hosted Auth evidence. Route tests use explicit synthetic transports.
 
-## Reproduce the local evidence
+All hosted audit fixtures were removed: 4 Auth users, 4 profiles, 2 categories,
+8 services, 4 mappings and 4 bookings, including the browser booking. Application
+cleanup used reviewed exact-UUID owner SQL with reference guards. Auth deletion
+was verified separately; it was not one atomic transaction with SQL cleanup.
+No remaining audit fixtures or cleanup failures were reported.
 
-```sh
-npm ci --ignore-scripts
-npm test
-npm run lint -- --max-warnings 0
-npm run typecheck
-npm run build
-```
+## Historical repository records
 
-npm test includes both the inherited 45-case backend SQL regression runner and
-the new fresh/legacy midterm SQL runner. See
-[verification](mfalujo23/midterm-verification.md) for exact final counts.
-
-## Remaining verification
-
-The reachable-history scan reported 13 generic-rule findings: four generated
-Next encryption/signing fields and nine public-client-key workflow findings.
-The refined classification confirms sb_publishable_ values even in the
-misleadingly named SERVICE_ROLE variable; it does not identify a privileged
-provider-secret leak. Default main's configuration fix is published as aac017d.
-No key was printed or validated against a provider, and no absolute
-zero-keys-in-history claim is made. The concrete
-[remediation plan](mfalujo23/security-history-remediation.md) identifies owner
-actions, current-deployment verification, and retained sanitized evidence.
-
-Hosted Supabase migration/Auth/PostgREST, real signed-in provider/admin requests,
-a deployment of the examination head, owner resolution of historical findings, student
-personal review and required review are not established by local tests. Actual
-browser keyboard and 375/768/1280 grid checks are recorded in the verification
-notes. A screen-reader audit and full WCAG certification have not been performed.
-
-
-## November 30 follow-up verification
-
-Fresh local verification passed strict lint, types, 117 unit tests, 19 webhook tests, and 95 actual disposable PostgreSQL checks (45 backend plus 50 midterm). The read-only hosted-schema preflight was syntax/execution-tested locally, not run on a hosted project. The [redacted verification record](mfalujo23/midterm-repair-evidence/verification.json) also records bounded current-source/client scans and their limits.
-
-The examination preview redirected anonymous requests to Vercel login at observation. Hosted migrations, real Supabase Auth/PostgREST role tests, and current instructor collaborator membership remain unverified. Existing reachable-history findings are retained; no zero-keys-throughout-history statement is made. See the [setup and hosting sequence](mfalujo23/midterm-setup-and-hosting.md) and [repair review](mfalujo23/midterm-repair-2026-11-30.md).
+The original team repository's scanner findings remain preserved in their
+[classification](mfalujo23/midterm-evidence/history-classification-safe.json)
+and [remediation notes](mfalujo23/security-history-remediation.md). They describe
+that earlier repository, not current findings in this independent repository.
+Use the [published-history verification](mfalujo23/published-history-verification.json)
+and [independent submission record](mfalujo23/independent-submission.md) for their
+stated repository/revision scope. No exhaustive, all-history secret certification
+is inferred from these checks.
