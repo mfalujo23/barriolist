@@ -1,0 +1,345 @@
+{
+  "application_source_commit": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+  "deployment": {
+    "deployment_id": "64Mqdk42MA5UZCMfLafKv3swBdGP",
+    "immutable_url": "https://neighborhood-listing-platform-midterm-qzkyiw6vd-mfalujo23.vercel.app",
+    "alias_url": "https://neighborhood-listing-platform-midte-tawny.vercel.app",
+    "source_commit": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+    "source_branch": "exam/services-booking-eval",
+    "last_observed_state": "Ready",
+    "ready_verified": true,
+    "public_services_url": "https://neighborhood-listing-platform-midte-tawny.vercel.app/services",
+    "verification_time_utc": null
+  },
+  "verified_public_page_checks": {
+    "application_source_commit": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+    "services_http_status": 200,
+    "service_projection_field_count": 5,
+    "responsive_grid": [
+      {
+        "viewport_width": 390,
+        "columns": 1,
+        "horizontal_overflow": false
+      },
+      {
+        "viewport_width": 820,
+        "columns": 2,
+        "horizontal_overflow": false
+      },
+      {
+        "viewport_width": 1280,
+        "columns": 3,
+        "horizontal_overflow": false
+      }
+    ],
+    "keyboard_actions_observed": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space",
+      "cancel"
+    ],
+    "booking_writes_during_these_checks": 0,
+    "browser_console_errors_observed": 0,
+    "scope": "Public HTTP/render/keyboard observations only; not the real provider/Auth audit."
+  },
+  "hosted_runtime_verification": {
+    "status": "verified_with_limitation",
+    "tested_application_source_commit": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+    "tested_deployment_id": "9MhXfM8ctPqiMqw71oJJ1Z6NCgai",
+    "observed_at_utc": "2026-12-01T00:04:06.146Z",
+    "case_counts": {
+      "pass": 28,
+      "fail": 0,
+      "not_run": 1
+    },
+    "cases": [
+      {
+        "id": "hosted-01",
+        "label": "Anonymous service reads expose only approved active audit fixtures",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 2
+        }
+      },
+      {
+        "id": "hosted-02",
+        "label": "Anonymous categories hide the inactive audit category",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 1
+        }
+      },
+      {
+        "id": "hosted-03",
+        "label": "Anonymous mappings exclude draft inactive-coverage and inactive-category fixtures",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 1
+        }
+      },
+      {
+        "id": "hosted-04",
+        "label": "Provider A can read own draft but cannot read provider B draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-05",
+        "label": "Provider A can insert a draft owned by its real Auth identity",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-06",
+        "label": "Provider A cannot forge provider B ownership on insert",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-07",
+        "label": "Provider A can update own draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-08",
+        "label": "Provider A cannot update provider B draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-09",
+        "label": "Provider A cannot modify its approved live service",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-10",
+        "label": "Provider A cannot publish its own draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-11",
+        "label": "Provider A can update own suspended service",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-12",
+        "label": "Provider parent-row DELETE over PostgREST",
+        "status": "not_run",
+        "actual_result": "Not run: parent-row DELETE over PostgREST was withheld because cascade-safe removal requires the reviewed owner SQL transaction. Provider DELETE behavior remains unverified.",
+        "code": "OWNER_SQL_TRANSACTION_REQUIRED_FOR_CASCADE_SAFETY"
+      },
+      {
+        "id": "hosted-13",
+        "label": "Client cannot promote its own profile to administrator",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-14",
+        "label": "Anonymous visitor can persist a private audit booking",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-15",
+        "label": "Authenticated client can persist an audit booking",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-16",
+        "label": "Anonymous visitor cannot book an unapproved draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-17",
+        "label": "Anonymous visitor cannot book inactive approved coverage",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-18",
+        "label": "Anonymous visitor cannot read audit booking contact rows",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-19",
+        "label": "Authenticated client cannot read audit booking contact rows",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-20",
+        "label": "Provider A sees only its own audit service booking",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 1
+        }
+      },
+      {
+        "id": "hosted-21",
+        "label": "Provider B sees only its own audit service booking",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 1
+        }
+      },
+      {
+        "id": "hosted-22",
+        "label": "Server administrator can read every created audit booking",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "visible": 2
+        }
+      },
+      {
+        "id": "hosted-23",
+        "label": "Server administrator can approve an audit draft",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-24",
+        "label": "Server administrator suspension removes an audit listing from anonymous discovery",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit."
+      },
+      {
+        "id": "hosted-25",
+        "label": "Next service route rejects unknown fields before persistence",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "httpStatus": 400
+        }
+      },
+      {
+        "id": "hosted-26",
+        "label": "Next service route rejects an authenticated client role",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "httpStatus": 403
+        }
+      },
+      {
+        "id": "hosted-27",
+        "label": "Next service route persists a provider-owned draft in the selected project",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "httpStatus": 201
+        }
+      },
+      {
+        "id": "hosted-28",
+        "label": "Next booking route returns a private receipt backed by a selected-project fixture",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "httpStatus": 201
+        }
+      },
+      {
+        "id": "hosted-29",
+        "label": "Next administrator route permits the real audit admin and denies a provider",
+        "status": "pass",
+        "actual_result": "PASS as recorded by the real hosted fixture audit.",
+        "counters": {
+          "providerStatus": 403,
+          "adminStatus": 200
+        }
+      }
+    ],
+    "counters_are_step_local": true,
+    "cleanup": {
+      "status": "complete",
+      "created_fixture_counts": {
+        "users": 4,
+        "profiles": 4,
+        "categories": 2,
+        "services": 8,
+        "mappings": 4,
+        "bookings": 4
+      },
+      "removed_fixture_counts": {
+        "users": 4,
+        "profiles": 4,
+        "categories": 2,
+        "services": 8,
+        "mappings": 4,
+        "bookings": 4
+      },
+      "remaining_fixture_counts": {
+        "users": 0,
+        "profiles": 0,
+        "categories": 0,
+        "services": 0,
+        "mappings": 0,
+        "bookings": 0
+      },
+      "actual_result": "All 4 Auth users, 4 profiles, 2 categories, 8 services, 4 mappings, and 4 bookings were removed, including the browser-created booking. Owner SQL completion and fresh application-fixture absence checks were verified. Auth deletion was separately verified and is not transactionally atomic with owner SQL.",
+      "owner_cleanup_verified": true,
+      "browser_booking_reconciled": true,
+      "cleanup_checks_passed": 11
+    },
+    "independent_review": {
+      "results_sha256": "aab8f55810008207350bb204790759df9acae1f590559b4d9f5d96143180fb5e",
+      "counts_match": true,
+      "cleanup_failures": 0,
+      "owner_cleanup_verified": true
+    },
+    "redeployment_relationship": "The write/role audit used deployment 9MhXfM8ctPqiMqw71oJJ1Z6NCgai at d1c4ee0. Replacement deployment 64Mqdk42MA5UZCMfLafKv3swBdGP uses identical d1c4ee0 code after a Production configuration refresh; its cookie-free public read was checked separately.",
+    "browser_booking": {
+      "submitted": true,
+      "included_in_removed_booking_total": true,
+      "console_errors_observed": 0
+    }
+  },
+  "local_checks": {
+    "unit_tests": 117,
+    "webhook_tests": 19,
+    "sql_checks": 95,
+    "lint": "pass",
+    "types": "pass",
+    "build": "pass",
+    "scope": "Reviewed runtime; disposable local SQL/Auth fixtures, separate from real hosted verification."
+  },
+  "verified_ci_before_evidence_publication": {
+    "source_commit": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+    "status": "success",
+    "job_url": "https://github.com/mfalujo23/neighborhood-listing-platform-midterm/actions/runs/46532077965/job/142248329921"
+  },
+  "verified_history_before_evidence_publication": {
+    "scanned_head": "d1c4ee08815ce088b52468ef3f9f078537861bef",
+    "reachable_commits": 6,
+    "gitleaks_findings": 0,
+    "scope": "Fresh full published mirror including branch and PR refs"
+  },
+  "metadata_evidence_scope": "Observed schema only; no required migration execution is inferred.",
+  "pull_request": {
+    "url": "https://github.com/mfalujo23/neighborhood-listing-platform-midterm/pull/1",
+    "state": "open",
+    "merged": false,
+    "branch": "exam/services-booking-eval",
+    "base_branch": "main"
+  },
+  "attribution": {
+    "individual": "Michael Falujo (mfalujo23), with Codex assistance",
+    "inherited_work": "Earlier team work remains credited to its original contributors.",
+    "student_personal_checks": "Separate; do not infer from automated or Codex-operated checks."
+  }
+}

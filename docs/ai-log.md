@@ -185,3 +185,10 @@ d6c3b3f; they did not generate the original implementation or execute its tests.
 These entries do not attribute earlier teammate work to this account. Required
 AI Studio persistence, hosted migration/Auth, student personal verification,
 review and student defense remain separate evidence.
+
+
+## Hosted midterm verification follow-up
+
+| Tool | Prompt | Output used | Output rejected or qualified | Verification | Commit |
+| --- | --- | --- | --- | --- | --- |
+| Codex, user-directed | Complete the approved hosted services/booking verification using disposable fixtures and publish sanitized proof. | Actual hosted results, distinct audit/replacement deployment identities, cleanup, and an exam-focused README. | Metadata and local fixtures were not treated as real Auth evidence; credential values/private records were excluded. Provider DELETE remains explicitly NOT_RUN. | 28 PASS, 0 FAIL, 1 NOT_RUN; all created fixtures removed and absence-checked. [Evidence](mfalujo23/hosted-verification.md) | Runtime [d1c4ee0](https://github.com/mfalujo23/neighborhood-listing-platform-midterm/commit/d1c4ee08815ce088b52468ef3f9f078537861bef); this atomic documentation update is identified in the file history. |
