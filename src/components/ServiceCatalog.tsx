@@ -120,7 +120,7 @@ export default function ServiceCatalog() {
   return (
     <section aria-labelledby="services-heading" aria-busy={loading}>
       <h1 id="services-heading">Neighborhood services</h1>
-      <p>Browse approved local services and request an appointment. Only the provider and authorized administrators can review booking details.</p>
+      <p>Find a local service and request a booking. Only the provider and site administrators can see your booking details.</p>
       {loading && <p role="status">Loading services…</p>}
       {loadError && (
         <div>
@@ -138,7 +138,7 @@ export default function ServiceCatalog() {
       {selectedService && (
         <section className="booking-panel" aria-labelledby="booking-heading">
           <h2 id="booking-heading" ref={bookingHeading} tabIndex={-1} className="text-2xl font-semibold">Request a booking: {selectedService.title}</h2>
-          <p id="booking-guidance">Enter an email address, a calendar date, and 10–2000 characters describing the request. Do not include sensitive information.</p>
+          <p id="booking-guidance">Add your email, choose a date, and tell us what you need (10–2000 characters). Please leave out sensitive information.</p>
           <form onSubmit={submitBooking} noValidate aria-describedby="booking-guidance" aria-busy={submitting}>
             <label htmlFor="client_email">Email</label>
             <input id="client_email" name="client_email" type="email" autoComplete="email" maxLength={254} required className={focusClass} aria-invalid={Boolean(fieldErrors.client_email)} aria-describedby={fieldErrors.client_email ? 'client_email-error' : undefined} />

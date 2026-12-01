@@ -18,16 +18,16 @@ export default function ListingsExplorer({ properties }: { properties: PropertyL
     <>
       <SearchFilters locations={locations} onApply={setFilters} />
       <aside aria-labelledby="demo-sponsor-heading" className={styles.sponsor}>
-        <p className={styles.eyebrow}>Sponsored · Synthetic example</p>
+        <p className={styles.eyebrow}>Sponsored · Sample</p>
         <h2 id="demo-sponsor-heading">Imaginary Garden Shop</h2>
-        <p>A fictional sponsor placement for this classroom demonstration.</p>
+        <p>An example of how a neighborhood sponsor could appear here.</p>
         <details className={styles.details}>
           <summary>About this sample sponsorship</summary>
           <p>No business paid for this placement. There is no tracking or external sponsor link in this demo.</p>
         </details>
       </aside>
       <section id="listing-results" aria-labelledby="listings-heading" className={styles.results}>
-        <h2 id="listings-heading">Synthetic property listings</h2>
+        <h2 id="listings-heading">Sample homes</h2>
         <p role="status" aria-live="polite">{visible.length} of {properties.length} listings shown.</p>
         <p className={styles.note}>Saved choices reset when this page reloads.</p>
         {visible.length === 0 ? (

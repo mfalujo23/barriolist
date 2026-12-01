@@ -31,7 +31,7 @@ export function SearchFilters({ locations = [], onApply }: SearchFiltersProps) {
 
   return (
     <section aria-labelledby={`${formId}-heading`} className={styles.filters}>
-      <h2 id={`${formId}-heading`}>Find a synthetic listing</h2>
+      <h2 id={`${formId}-heading`}>Find a sample home</h2>
       <form onSubmit={applyFilters} aria-labelledby={`${formId}-heading`} className={styles.filterForm}>
         <div>
           <label htmlFor={`${formId}-city`}>City</label>

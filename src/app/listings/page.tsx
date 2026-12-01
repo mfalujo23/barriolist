@@ -13,15 +13,15 @@ export default function ListingsPage() {
       <a href="#listing-results" className={styles.skipLink}>Skip to listing results</a>
       <header className={styles.intro}>
         <Link href="/">Back to BarrioList</Link>
-        <h1>Explore the synthetic neighborhood</h1>
-        <p>These five invented property records and sponsor names are classroom examples, not real offers or recommendations.</p>
+        <h1>Explore sample homes</h1>
+        <p>These sample homes and sponsors are fictional. They are not real offers or recommendations.</p>
       </header>
       {result.success ? (
         <ListingsExplorer properties={result.data} />
       ) : (
         <section id="listing-results" aria-labelledby="listing-error-heading" className={styles.error}>
           <h2 id="listing-error-heading">Listings unavailable</h2>
-          <p>The demo data did not pass validation. No unvalidated listing has been displayed.</p>
+          <p>The sample listings are unavailable right now.</p>
         </section>
       )}
     </main>

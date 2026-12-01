@@ -17,13 +17,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
     <article aria-labelledby={headingId} className={styles.card}>
       <Image
         src="/synthetic-home.svg"
-        alt={`Schematic house illustration for the synthetic listing at ${property.street}, ${property.city}`}
+        alt={`House illustration for the sample listing at ${property.street}, ${property.city}`}
         width={640}
         height={360}
         className={styles.image}
       />
       <div className={styles.cardBody}>
-        <p className={styles.eyebrow}>Synthetic listing</p>
+        <p className={styles.eyebrow}>Sample listing</p>
         <h3 id={headingId}>{property.street}</h3>
         <p>{property.city}, {property.state} {property.zip_code}</p>
         <p className={styles.price}>
@@ -33,7 +33,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         <button
           type="button"
           aria-pressed={saved}
-          aria-label={`${saved ? 'Remove' : 'Save'} the synthetic listing at ${property.street}${saved ? ' from' : ' to'} favorites`}
+          aria-label={`${saved ? 'Remove' : 'Save'} the sample listing at ${property.street}${saved ? ' from' : ' to'} favorites`}
           onClick={() => setSaved((previous) => !previous)}
           className={styles.button}
         >
@@ -42,7 +42,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         <details className={styles.details}>
           <summary>View details for {property.street}</summary>
           <p>Amenities: {property.amenities.map((amenity) => amenity.replaceAll('_', ' ')).join(', ') || 'None listed'}.</p>
-          <p>Fictional local sponsors: {property.local_sponsors.map((sponsor) => sponsor.name).join(', ') || 'None'}.</p>
+          <p>Sample local sponsors: {property.local_sponsors.map((sponsor) => sponsor.name).join(', ') || 'None'}.</p>
         </details>
       </div>
     </article>

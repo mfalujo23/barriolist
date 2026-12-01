@@ -9,7 +9,7 @@ export default function ServicesPage() {
       </Link>
       {process.env.MIDTERM_LOCAL_FIXTURE_PREVIEW === 'true' && (
         <p role="note" className="mb-6 rounded border border-slate-600 bg-white p-4">
-          Local preview with fictional services. Booking requests stay in a disposable local database.
+          Demo mode: sample services and temporary booking requests.
         </p>
       )}
       <ServiceCatalog />

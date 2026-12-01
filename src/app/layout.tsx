@@ -3,7 +3,7 @@ import '../../global.css';
 
 export const metadata: Metadata = {
   title: 'BarrioList',
-  description: 'Neighborhood Listing Platform',
+  description: 'Find homes, local services, and neighborhood sponsors with BarrioList.',
 };
 
 export default function RootLayout({

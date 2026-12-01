@@ -39,10 +39,10 @@ export default function VoiceSimulator() {
     <main className={styles.page}>
       <Link className={styles.back} href="/">BarrioList home</Link>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>CIS 3610 · Labs 10–12</p>
-        <h1>Voice workflow simulator</h1>
-        <p>Explore tool boundaries and failure recovery with fictional property facts.</p>
-        <p className={styles.notice}><strong>Deterministic text mock.</strong> No AI provider, microphone, real call, SMS, or contact request is connected. Gemini and Vapi have not run this conversation.</p>
+        <p className={styles.eyebrow}>Voice help preview</p>
+        <h1>Voice help demo</h1>
+        <p>Try a sample request and see how the demo responds.</p>
+        <p className={styles.notice}><strong>Text-only demo.</strong> This demo uses preset replies. It does not use a microphone, make calls, send messages, or contact anyone.</p>
       </header>
 
       <div className={styles.grid}>
@@ -108,10 +108,14 @@ export default function VoiceSimulator() {
       </section>
 
       <section className={styles.panel}>
-        <h2>Scope and provenance</h2>
-        <p>Facts marked approved are approved only within this fictional fixture. They are not actual listings, client approvals, business recommendations, or live availability. Sponsored statements are disclosed separately from property facts.</p>
-        <p>Prompt version: <code>{PROMPT_VERSION}</code>. The prompt is versioned for a planned provider configuration; this mock uses deterministic rules and validated tools, not a language model.</p>
-        <details><summary>View the planned system prompt</summary><pre>{SYSTEM_PROMPT}</pre></details>
+        <h2>About this demo</h2>
+        <p>The listings and sponsors in this demo are invented. They are not real offers, recommendations, or live availability. Sponsored content is labeled.</p>
+        <p>This preview uses preset replies. The planned voice setup is included below.</p>
+        <details>
+          <summary>View the planned voice setup</summary>
+          <p>Prompt version: <code>{PROMPT_VERSION}</code>.</p>
+          <pre>{SYSTEM_PROMPT}</pre>
+        </details>
       </section>
     </main>
   );

@@ -5,19 +5,19 @@ const features = [
     id: 'listings',
     title: 'Listings',
     description:
-      'Explore the details that matter when comparing homes, including location, price, and property features.',
+      'Compare homes by location, price, and features.',
   },
   {
     id: 'sponsors',
     title: 'Neighborhood sponsors',
     description:
-      'Discover local businesses through clearly identified sponsored content connected to the neighborhood.',
+      'Get to know local businesses and neighborhood sponsors.',
   },
   {
     id: 'voice-help',
     title: 'Voice help',
     description:
-      'A planned voice assistant will help people find information and reach the right support when an answer needs a person.',
+      'Voice help is planned for a future update.',
   },
 ];
 
@@ -26,12 +26,11 @@ export default function Page() {
     <main className="space-y-10 py-12">
       <header className="max-w-3xl space-y-4">
         <p className="text-sm font-semibold uppercase tracking-widest text-blue-800">
-          Neighborhood Listing Platform
+          Homes and local services
         </p>
         <h1>BarrioList</h1>
         <p className="text-lg text-slate-700">
-          A place to explore neighborhood listings, discover local sponsors, and
-          get help finding the information you need.
+          Find homes, explore local services, and get to know your neighborhood.
         </p>
         <nav aria-label="Explore BarrioList">
           <Link href="/services" className="inline-block rounded border border-blue-700 px-4 py-2 font-semibold text-blue-800 focus-visible:ring-2 focus-visible:ring-offset-2">
