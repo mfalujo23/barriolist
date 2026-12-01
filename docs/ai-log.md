@@ -207,3 +207,20 @@ Exact user request:
 ```text
 i want to go back from all thos work and make it simple human like and remove wierd stuff like midterm assiment and extra wors like codex this or that unless it ask fr it but im pretty sure it desnt make human like not ai like and resend and mke fixes in github and vervel supabase
 ```
+
+
+---
+
+## Grading rubric review - November 30, 2026
+
+User-request summary, not a verbatim quote: review the supplied six-part Grading Rubric and apply the accepted corrections. This entry records the Part 1 evidence review and the requirements/security documentation corrections. No new ChatGPT, Gemini, or AI Studio experiment was performed in this review.
+
+| Tool / model | Prompt / request | Output used | Output rejected or qualified | Verification | Associated commit |
+| --- | --- | --- | --- | --- | --- |
+| Codex; exact served model version was not recorded | Review the supplied rubric and accepted fixes, including branch isolation, Git hygiene, instructor access, and AI provenance. | Evidence mapping and clearer requirements/security records; required AI provenance and earlier contributor credit retained. | An invitation/public repository does not prove accepted collaborator membership. Prior model critiques are not original implementation or newly executed tests. Missing model-version information is not invented. | Read complete journals, retained prompts/responses, provenance, and published Git metadata at the review baseline. A fresh local audit checkout was clean on the exact exam branch. Both model-capture prompts match the retained prompt after LF normalization. | Review baseline [5e06721](https://github.com/mfalujo23/barriolist/commit/5e06721fe0d8d95deb5de3065ac8e4c7b2f8de0d); requirements/security documentation correction [505ce8e](https://github.com/mfalujo23/barriolist/commit/505ce8eb7d66a59d39ab4ffa9b7ceabe201e6e30). [Documentation CI passed](https://github.com/mfalujo23/barriolist/actions/runs/46552533342) at `505ce8e`; no hosted tests were rerun for these documentation changes. |
+
+Part 1 AI evidence is in the [individual journal](mfalujo23/midterm-ai-log.md#post-publication-model-review): **ChatGPT website / Instant** (the exact version was not exposed) and **Gemini / Gemini 4 Hydrogen, High thinking**. The [shared prompt](mfalujo23/ai-experiments/midterm/prompt.txt), [ChatGPT capture](mfalujo23/ai-experiments/midterm/chatgpt-critique.json), and [Gemini capture](mfalujo23/ai-experiments/midterm/gemini-critique.json) preserve their actual review input and output. Accepted request-size/capacity and error-classification findings, rejected unsupported business rules, and the SQL/email comparison are explained with verification and commit references. Original Codex implementation requests are recorded as summaries, not claimed as verbatim transcripts. Earlier team entries retain their own authorship and scope.
+
+Prompt-integrity clarification: the recorded **14,850 characters** and SHA-256 `92b8fc2e9bb053643eb5d1ed68977e3600626401fdc558bb157f87b4d322a8ca` describe the LF-normalized prompt text, exactly matching both capture JSON prompt strings. The committed `prompt.txt` uses 388 CRLF line endings: **15,242 raw bytes**, SHA-256 `a792d1e0af5c3d70d27d4a013d8bbda4730a2d0ca305f7d4e1bd46d84cc4ebb2`. The textual prompts agree after CRLF-to-LF normalization; no prompt or response capture was changed.
+
+Git hygiene at the review baseline: `.env.example` was the only tracked environment-pattern path and its three values were empty; working `.env` files, dependencies, and build folders were absent. This is a template exception, not a claim that no `.env*` filename exists. Instructor `pdt605` was invited on November 30; the last observed invitation was pending, and acceptance has not been verified. Public read access is not substituted for collaborator membership.
