@@ -1,0 +1,66 @@
+import Link from 'next/link';
+
+const features = [
+  {
+    id: 'listings',
+    title: 'Listings',
+    description:
+      'Compare homes by location, price, and features.',
+  },
+  {
+    id: 'sponsors',
+    title: 'Neighborhood sponsors',
+    description:
+      'Get to know local businesses and neighborhood sponsors.',
+  },
+  {
+    id: 'voice-help',
+    title: 'Voice help',
+    description:
+      'Voice help is planned for a future update.',
+  },
+];
+
+export default function Page() {
+  return (
+    <main className="space-y-10 py-12">
+      <header className="max-w-3xl space-y-4">
+        <p className="text-sm font-semibold uppercase tracking-widest text-blue-800">
+          Homes and local services
+        </p>
+        <h1>BarrioList</h1>
+        <p className="text-lg text-slate-700">
+          Find homes, explore local services, and get to know your neighborhood.
+        </p>
+        <nav aria-label="Explore BarrioList">
+          <Link href="/services" className="inline-block rounded border border-blue-700 px-4 py-2 font-semibold text-blue-800 focus-visible:ring-2 focus-visible:ring-offset-2">
+            Browse neighborhood services
+          </Link>
+        </nav>
+      </header>
+
+      <section aria-labelledby="features-heading" className="space-y-6">
+        <h2 id="features-heading" className="text-2xl font-semibold">
+          Explore your neighborhood
+        </h2>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature) => (
+            <article
+              key={feature.id}
+              aria-labelledby={`${feature.id}-heading`}
+              className="rounded-xl border border-slate-300 bg-white p-6 shadow-sm"
+            >
+              <h3
+                id={`${feature.id}-heading`}
+                className="mb-3 text-xl font-semibold text-slate-900"
+              >
+                {feature.title}
+              </h3>
+              <p className="text-slate-700">{feature.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
